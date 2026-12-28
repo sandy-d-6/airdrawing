@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart Air Writing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Heart Air Writing</h1>
+  <p>Write in the air. Create with hearts.</p>
+</header>
+<main>
+  <section class="stage-wrap">
+    <div class="chips">
+      <span class="chip" id="camStatus" aria-live="polite">Camera off</span>
+      <span class="chip" id="gesture" aria-live="polite">No hand</span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="canvas" aria-label="Heart drawing canvas"></canvas>
+      <div class="overlay" id="overlay">
+        <p id="message">Start the camera, then raise your index finger to write.</p>
+        <button class="primary" id="overlayStart">Start camera</button>
+      </div>
+    </div>
+    <ul class="guide">
+      <li><b>☝️ Index finger</b> draws</li>
+      <li><b>✋ Open palm</b> pauses</li>
+      <li><b>✌️ Two fingers</b> undoes</li>
+      <li><b>✊ Fist for 2 s</b> clears</li>
+    </ul>
+  </section>
+
+  <aside>
+    <div class="row">
+      <button class="primary" id="start">Start camera</button>
+      <button id="stop" disabled>Stop camera</button>
+      <button id="undo">Undo</button>
+      <button id="clear">Clear canvas</button>
+    </div>
+    <label>Heart size <output id="sizeOut">26</output>
+      <input type="range" id="size" min="10" max="60" value="26"></label>
+    <label>Heart spacing <output id="spacingOut">16</output>
+      <input type="range" id="spacing" min="6" max="60" value="16"></label>
+    <label class="inline">Heart color <input type="color" id="color" value="#ff1630"></label>
+    <label class="inline">White canvas <input type="checkbox" id="white"></label>
+    <label class="inline">Heart clusters <input type="checkbox" id="cluster" checked></label>
+    <label class="inline">Heart rotation <input type="checkbox" id="rotate" checked></label>
+    <label class="inline">Sparkles <input type="checkbox" id="sparkle" checked></label>
+    <label class="inline">Transparent PNG <input type="checkbox" id="transparent"></label>
+    <button class="primary" id="download">Download PNG</button>
+  </aside>
+</main>
+<script type="module" src="script.js"></script>
+</body>
+</html>
